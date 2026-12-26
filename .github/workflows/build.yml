@@ -13,6 +13,8 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: unzip -o proyecto.zip -d proyecto
+      - run: bash estado.sh
+        working-directory: proyecto
       - run: gradle assembleDebug
         working-directory: proyecto
       - uses: actions/upload-artifact@v4
